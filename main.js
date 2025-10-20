@@ -109,7 +109,7 @@ ipcMain.handle('start-password-login', async (event, credentials) => {
 
     client.on('loggedOn', async function () {
 
-      const gameList = await client.getUserOwnedApps(client.steamID.getSteamID64())
+      const gameList = await client.getUserOwnedApps(client.steamID.getSteamID64(), {includePlayedFreeGames: true})
 
       resolve({
         status: 'success',
