@@ -9,5 +9,6 @@ contextBridge.exposeInMainWorld('steamAPI', {
   logout: (games) => ipcRenderer.invoke('logout', games),
   onPlayingState: (callback) => {
     ipcRenderer.on('steam-playing-state', (_, data) => callback(data));
-  }
+  },
+  loadGames: () => ipcRenderer.invoke('load-idle-games')
 });

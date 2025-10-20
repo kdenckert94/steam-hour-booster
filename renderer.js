@@ -64,6 +64,7 @@ function renderGameList(games) {
     // Checkbox
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
+    checkbox.setAttribute("data-appid", game.appid);
     checkbox.value = game.appid;
 
     row.appendChild(img);
@@ -93,11 +94,24 @@ function filterGames(searchTerm) {
 }
 
 // show the game list after login
-function showGames(games) {
+async function showGames(games) {
   loginForm.style.display = "none";
   dashboard.style.display = 'block';
   const list = JSON.parse(games);
   renderGameList(list.apps)
+
+  const savedGames = await window.steamAPI.loadGames();
+  if (savedGames.success && savedGames.apps.length > 0) {
+    savedGames.apps.forEach(appId => {
+      if (typeof appId === 'string') {
+        const customStatusInput = document.getElementById('customStatus');
+        customStatusInput.value = appId
+      } else {
+        const checkbox = document.querySelector(`input[data-appid="${appId}"]`);
+        if (checkbox) checkbox.checked = true;
+      }
+    });
+  }
 }
 
 // get selected appids

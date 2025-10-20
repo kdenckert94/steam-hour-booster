@@ -155,6 +155,9 @@ ipcMain.handle('start-password-login', async (event, credentials) => {
 
 // set games played
 ipcMain.handle('start-idling', async (event, games) => {
+  // save games idled
+  fs.writeFileSync('idleGames.json', JSON.stringify({ apps: games }, null, 2));
+
   client.setPersona(SteamUser.EPersonaState.Online); // maybe make it customizable
   client.gamesPlayed(games, true); // true to force other clients to disconnect
 })
@@ -164,6 +167,19 @@ ipcMain.handle('stop-idling', async (event, games) => {
   client.setPersona(SteamUser.EPersonaState.Snooze); // maybe make it customizable
   client.gamesPlayed([], true); // true to force other clients to disconnect
 })
+
+// Load saved games
+ipcMain.handle('load-idle-games', async () => {
+  try {
+    if (!fs.existsSync('idleGames.json')) {
+      return { success: true, apps: [] };
+    }
+    const data = JSON.parse(fs.readFileSync('idleGames.json', 'utf8'));
+    return { success: true, apps: data.apps || [] };
+  } catch (err) {
+    return { success: false, message: err.message, apps: [] };
+  }
+});
 
 // logout
 ipcMain.handle('logout', async (event, games) => {
