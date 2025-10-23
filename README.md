@@ -80,11 +80,11 @@ This project is not affiliated with Valve Corporation, Steam, or any of its part
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/fatezero94/steam-hour-booster/issues).
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/kdenckert94/steam-hour-booster/issues).
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the MIT License.
 
 ---
 
